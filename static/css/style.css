@@ -1,0 +1,127 @@
+:root {
+    --bg-color: #0b0f19;
+    --glass-bg: rgba(17, 25, 40, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.125);
+    --accent: #38bdf8;
+    
+    /* Realistic Materials */
+    --wood-base: linear-gradient(to bottom, #3e2723, #2b1510), repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, transparent 2px, transparent 4px);
+    --chrome-peg: linear-gradient(to right, #78909c 0%, #eceff1 25%, #90a4ae 50%, #eceff1 75%, #546e7a 100%);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 50% 10%, #263248 0%, #0b0f19 80%);
+    color: white;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Glassmorphism UI */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.header-panel {
+    width: 90%; max-width: 1000px;
+    margin-top: 20px; padding: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 15px; z-index: 10;
+}
+
+h1 { font-size: 1.5rem; letter-spacing: 2px; color: var(--accent); margin: 0; }
+.stats { display: flex; gap: 20px; font-weight: bold; color: #cbd5e1; }
+.neon-text { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.4); }
+
+.controls { display: flex; gap: 10px; }
+.btn, select {
+    background: rgba(15, 23, 42, 0.9);
+    color: white; border: 1px solid #475569;
+    padding: 8px 16px; border-radius: 6px;
+    cursor: pointer; font-weight: bold;
+    transition: all 0.2s ease; outline: none;
+}
+.btn:hover, select:hover { background: #334155; }
+.btn-accent { background: rgba(56, 189, 248, 0.15); border-color: var(--accent); color: var(--accent); }
+.btn-accent:hover { background: var(--accent); color: #0b0f19; }
+
+.game-container {
+    position: relative; width: 90%; max-width: 1000px;
+    flex-grow: 1; display: flex; align-items: center; justify-content: center;
+}
+
+.towers-wrapper {
+    position: relative; width: 100%; height: 400px;
+    display: flex; justify-content: space-around; align-items: flex-end;
+}
+
+.tower-area {
+    width: 30%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end; position: relative;
+}
+
+/* Photorealistic Peg */
+.peg {
+    width: 16px; height: 280px;
+    background: var(--chrome-peg);
+    border-radius: 8px 8px 0 0;
+    z-index: 1;
+    box-shadow: inset -2px 0 5px rgba(0,0,0,0.4), 10px 0 15px rgba(0,0,0,0.3);
+}
+
+/* Photorealistic Wood Base */
+.base {
+    width: 100%; height: 24px;
+    background: var(--wood-base);
+    border-radius: 4px;
+    box-shadow: inset 0 2px 2px rgba(255,255,255,0.1), 0 15px 25px rgba(0,0,0,0.8);
+    z-index: 3;
+    border-bottom: 4px solid #1a0a05;
+}
+
+#disk-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Photorealistic Metallic Disks */
+.disk {
+    position: absolute;
+    height: 30px;
+    border-radius: 15px; /* Fully rounded edges */
+    z-index: 2;
+    transition: left 0.3s ease-in-out, bottom 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    
+    /* 3D Lighting: Top gloss, bottom shadow, inset edge reflection */
+    box-shadow: 
+        inset 0px 8px 8px -4px rgba(255,255,255,0.6), 
+        inset 0px -6px 8px -4px rgba(0,0,0,0.6), 
+        0 10px 15px rgba(0,0,0,0.5);
+    
+    border-top: 1px solid rgba(255,255,255,0.4);
+    border-bottom: 1px solid rgba(0,0,0,0.8);
+}
+
+/* Holding Animation */
+.disk.selected {
+    transform: translateY(-50px) scale(1.02);
+    box-shadow: 
+        inset 0px 8px 8px -4px rgba(255,255,255,0.7), 
+        inset 0px -6px 8px -4px rgba(0,0,0,0.6), 
+        0 30px 40px rgba(0,0,0,0.7);
+    z-index: 10;
+}
+
+#victory-message {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    padding: 40px; text-align: center; z-index: 100;
+}
+#victory-message h2 { color: #34d399; font-size: 2rem; margin-bottom: 20px; }
+.hidden { display: none !important; }

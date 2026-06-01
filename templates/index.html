@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower of Hanoi | Neon Web Edition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div id="particles-bg"></div>
+    
+    <div class="glass-panel header-panel">
+        <h1>TOWER CORE</h1>
+        <div class="stats">
+            <div>Moves: <span id="move-count" class="neon-text">0</span> / <span id="min-moves">7</span></div>
+            <div>Time: <span id="timer" class="neon-text">00:00</span></div>
+            <div>Efficiency: <span id="efficiency" class="neon-text">100%</span></div>
+        </div>
+       <div class="controls">
+            <select id="difficulty" onchange="initGame()">
+                <option value="3">Easy (3 Disks)</option>
+                <option value="5">Medium (5 Disks)</option>
+                <option value="7">Hard (7 Disks)</option>
+                <option value="10">Expert (10 Disks)</option>
+            </select>
+            <button onclick="initGame()" class="btn">RESET</button>
+            <button onclick="undoMove()" class="btn">UNDO</button>
+            <button onclick="provideHint()" class="btn">ASK AI</button> <button onclick="startAutoSolve()" class="btn btn-accent">AUTO-SOLVE</button>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div id="victory-message" class="glass-panel hidden">
+            <h2>SEQUENCE COMPLETE</h2>
+            <p>Moves: <span id="final-moves"></span></p>
+            <p>Time: <span id="final-time"></span></p>
+            <button onclick="initGame()" class="btn btn-accent">PLAY AGAIN</button>
+        </div>
+
+        <div class="towers-wrapper">
+            <div class="tower-area" onclick="handleTowerClick(0)">
+                <div class="peg"></div>
+                <div class="base"></div>
+            </div>
+            <div class="tower-area" onclick="handleTowerClick(1)">
+                <div class="peg"></div>
+                <div class="base"></div>
+            </div>
+            <div class="tower-area" onclick="handleTowerClick(2)">
+                <div class="peg"></div>
+                <div class="base"></div>
+            </div>
+            
+            <div id="disk-container"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
